@@ -68,7 +68,7 @@ export const legalDocuments:LegalDocument[] = [
  {slug:'cookie-policy',title:'Cookie Policy',summary:'How necessary and optional browser storage may be used.',sections:[
   {heading:'Necessary technologies',body:'MARKIO may use session storage, authentication tokens and similar technologies needed for secure sign-in, network stability, accessibility and core features.'},
   {heading:'Optional technologies',body:'Optional analytics or advertising technologies should not be enabled until MARKIO provides clear information and obtains the choices or consent required by applicable law. Users should be able to change their choices.'},
-  {heading:'Current implementation',body:'The project owner must audit deployed scripts, SDKs and hosting behaviour before this draft can accurately describe every cookie or tracking tool in use.'}
+  {heading:'Current implementation',body:'MARKIO uses browser storage and service-worker features to support sign-in sessions, remember installation-prompt choices and provide app functionality. Any analytics or advertising tools added later should be disclosed clearly before use.'}
  ]},
  {slug:'contact-support',title:'Contact and Support',summary:'How to ask questions, raise a complaint or exercise privacy rights.',sections:[
   {heading:'Marketplace support',body:'Use the support contact published in the MARKIO application to report a technical problem, listing concern, seller dispute or account issue. Users can contact the MARKIO moderation team through the in-app Contact and Support section.'},
