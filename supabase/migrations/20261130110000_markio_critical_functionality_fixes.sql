@@ -70,6 +70,9 @@ begin
 end;
 $function$;
 
+revoke all on function public.complete_profile(text,text,text,text[],text[],text[],text[],public.relationship_intention) from public,anon;
+grant execute on function public.complete_profile(text,text,text,text[],text[],text[],text[],public.relationship_intention) to authenticated;
+
 -- Announcements are mandatory in-app notices for every selected recipient; personal
 -- notification preferences must not suppress them. Keep the existing push enqueue trigger.
 create or replace function public.markio_emit_notification(
