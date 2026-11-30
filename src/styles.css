@@ -477,3 +477,20 @@ button,.market-product,.market-settings-list button{transition:background-color 
 .market-seller-card>.market-primary{margin-top:auto;align-self:flex-start}
 @media(max-width:850px){.market-seller-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.market-seller-grid{grid-template-columns:1fr;gap:10px}.market-seller-card{padding:15px}.market-topbar-back-only{min-height:54px}}
+
+
+/* Seller listing flow */
+.market-listing-upload-page,.market-listing-details-page{max-width:780px;margin:0 auto}
+.market-upload-dropzone{min-height:260px;padding:34px 20px;border:1.5px dashed #b9c9b8;border-radius:18px;background:#fbfcfa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--green);cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.market-upload-dropzone:hover{border-color:var(--green);background:#f4f7f2}
+.market-upload-dropzone input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.market-upload-icon{width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#eaf0e8}
+.market-upload-dropzone strong{font-size:15px;color:var(--ink)}
+.market-upload-dropzone small{max-width:340px;color:var(--muted);font-size:11px;line-height:1.5}
+.market-listing-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin:0 0 16px}
+.market-listing-preview{height:150px;overflow:hidden;border-radius:12px;background:#edf1eb}
+.market-listing-preview img{width:100%;height:100%;object-fit:cover}
+.market-detail-gallery{min-width:0}
+.market-detail-image{width:100%;min-height:260px;max-height:600px;aspect-ratio:1/1}
+.market-detail-image img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.market-upload-dropzone{min-height:220px;padding:26px 16px}.market-listing-preview{height:112px}.market-detail{grid-template-columns:minmax(0,1fr)}.market-detail-image{width:100%;max-height:64vh;min-height:280px;aspect-ratio:1/1}.market-detail-gallery{width:100%;margin-inline:-2px}}
