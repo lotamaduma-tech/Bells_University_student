@@ -2,8 +2,8 @@ import { useEffect, useState, type ChangeEvent } from 'react';
 import { ArrowLeft, Bell, Eye, LockKeyhole, UserRound, Shield, Trash2, PauseCircle, FileText, Save, LifeBuoy, Camera, Share2, UserCog, Store } from 'lucide-react';
 import { supabase } from './lib/supabase';
 
-type Props={displayName:string;onBack:()=>void;onLegal:()=>void;onNameChange:(name:string)=>void;onNotice:(message:string)=>void;onError:(message:string)=>void;isSeller:boolean;isAdmin:boolean;profilePhotoUrl:string;coverPhotoUrl:string;onProfilePhoto:(event:ChangeEvent<HTMLInputElement>)=>void;onCoverPhoto:(event:ChangeEvent<HTMLInputElement>)=>void;onShareProfile:()=>void;onSellerInfoChange:(storeName:string,description:string,whatsappPhone:string)=>void};
-export default function SettingsPage({displayName,onBack,onLegal,onNameChange,onNotice,onError,isSeller,isAdmin,profilePhotoUrl,coverPhotoUrl,onProfilePhoto,onCoverPhoto,onShareProfile,onSellerInfoChange}:Props){
+type Props={displayName:string;onBack:()=>void;onLegal:()=>void;onNameChange:(name:string)=>void;onNotice:(message:string)=>void;onError:(message:string)=>void;isSeller:boolean;isAdmin:boolean;profilePhotoUrl:string;coverPhotoUrl:string;onProfilePhoto:(event:ChangeEvent<HTMLInputElement>)=>void;onCoverPhoto:(event:ChangeEvent<HTMLInputElement>)=>void;onShareProfile:()=>void;onSellerInfoChange:(storeName:string,description:string,whatsappPhone:string)=>void;onViewProfile:()=>void};
+export default function SettingsPage({displayName,onBack,onLegal,onNameChange,onNotice,onError,isSeller,isAdmin,profilePhotoUrl,coverPhotoUrl,onProfilePhoto,onCoverPhoto,onShareProfile,onSellerInfoChange,onViewProfile}:Props){
  const [name,setName]=useState(displayName);
  const [password,setPassword]=useState('');
  const [sellerUpdates,setSellerUpdates]=useState(true);
@@ -39,9 +39,9 @@ export default function SettingsPage({displayName,onBack,onLegal,onNameChange,on
    <button className="market-secondary" type="button" disabled={busy} onClick={()=>void saveSellerDetails()}><Save size={15}/> Save seller information</button>
 
    <label className="market-secondary market-file-action"><Camera size={15}/> {coverPhotoUrl?'Change cover image':'Upload cover image'}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={onCoverPhoto}/></label>
-   <button className="market-secondary" type="button" onClick={onShareProfile}><Share2 size={15}/> Share public seller profile</button>
+   <div className="market-account-profile-actions"><button className="market-secondary" type="button" onClick={onViewProfile}><Eye size={15}/> View public profile</button><button className="market-secondary" type="button" onClick={onShareProfile}><Share2 size={15}/> Share public seller profile</button></div>
   </section>}
-  {!isSeller&&<section className="market-settings-panel"><button className="market-secondary" type="button" onClick={onShareProfile}><Share2 size={15}/> Share public profile</button></section>}
+  {!isSeller&&<section className="market-settings-panel"><div className="market-account-profile-actions"><button className="market-secondary" type="button" onClick={onViewProfile}><Eye size={15}/> View public profile</button><button className="market-secondary" type="button" onClick={onShareProfile}><Share2 size={15}/> Share public profile</button></div></section>}
  </section>;
  return <section className="market-settings-page">
   <button className="market-back-button" onClick={onBack}><ArrowLeft size={16}/> Back</button>
