@@ -70,6 +70,38 @@ begin
 end;
 $function$;
 
+-- Announcements are mandatory in-app notices for every selected recipient; personal
+-- notification preferences must not suppress them. Keep the existing push enqueue trigger.
+create or replace function public.markio_emit_notification(
+  p_recipient uuid,p_actor uuid,p_kind text,p_category text,p_title text,
+  p_body text,p_path text,p_dedupe text,p_metadata jsonb default '{}'::jsonb
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if p_recipient is null then return; end if;
+  if p_category not in ('account_security','admin','announcements') then
+    if exists(
+      select 1 from public.markio_notification_preferences pref
+      where pref.user_id=p_recipient and
+        ((p_category='orders' and not pref.order_notifications)
+         or (p_category='seller_activity' and not pref.seller_activity)
+         or (p_category='product_updates' and not pref.product_updates))
+    ) then return; end if;
+  end if;
+  insert into public.markio_notifications(
+    recipient_id,actor_id,kind,category,title,body,target_path,dedupe_key,metadata
+  ) values(
+    p_recipient,p_actor,p_kind,p_category,p_title,
+    left(coalesce(p_body,''),1000),coalesce(p_path,'/'),p_dedupe,coalesce(p_metadata,'{}'::jsonb)
+  ) on conflict(recipient_id,dedupe_key) do nothing;
+end;
+$function$;
+revoke all on function public.markio_emit_notification(uuid,uuid,text,text,text,text,text,text,jsonb) from public,anon,authenticated;
+
 -- Student search is intentionally empty until a meaningful name/username query is supplied.
 create or replace function private.admin_list_marketplace_users(search_text text default null)
 returns table(user_id uuid, display_name text, username text, admin_role text, seller_status text)
