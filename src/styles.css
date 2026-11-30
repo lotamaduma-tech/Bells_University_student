@@ -462,7 +462,7 @@ button,.market-product,.market-settings-list button{transition:background-color 
 .market-topbar-back-only{position:sticky;top:0;z-index:90;justify-content:flex-start;min-height:58px;padding-top:9px;padding-bottom:9px;background:rgba(250,251,248,.96);backdrop-filter:blur(12px)}
 .market-topbar-back-only .market-back-button{margin:0;min-height:40px}
 .market-content>.market-back-button:first-child{display:none}
-.market-settings-page>.market-back-button,.market-legal-page>.market-back-button,.market-legal-document>.market-back-button,.market-seller-profile-page>.market-back-button{display:none}
+.market-settings-page:not(.market-account-information)>.market-back-button,.market-legal-page>.market-back-button,.market-legal-document>.market-back-button,.market-seller-profile-page>.market-back-button{display:none}
 .market-personal-greeting{letter-spacing:.01em}
 .market-seller-discovery{max-width:1120px;margin:0 auto}
 .market-seller-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -507,3 +507,6 @@ button,.market-product,.market-settings-list button{transition:background-color 
  .market-cart-row>button{grid-column:2;justify-self:start;min-height:34px;padding:7px 10px}
  .market-cart-row>button:last-child{justify-self:stretch}
 }
+
+.market-account-profile-actions{display:flex;gap:9px;flex-wrap:wrap}
+@media(max-width:600px){.market-account-profile-actions{display:grid;grid-template-columns:1fr}.market-account-profile-actions .market-secondary{width:100%}}
