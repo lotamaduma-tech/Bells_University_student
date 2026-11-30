@@ -433,3 +433,13 @@ button,.market-product,.market-settings-list button{transition:background-color 
 @media(max-width:900px){.market-featured-stores{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.market-featured-stores{grid-template-columns:1fr;gap:9px}.market-featured-store{padding:13px}.market-related-products{margin-top:22px;padding-top:20px}}
 @media(prefers-reduced-motion:reduce){.market-featured-store{transition:none}.market-featured-store:hover{transform:none}}
+
+
+/* MARKIO announcement dialog */
+.markio-announcement-backdrop{z-index:1100}
+.markio-announcement-dialog{width:min(100%,520px);max-height:min(86dvh,760px);overflow:auto;display:grid;gap:13px}
+.markio-announcement-dialog h2{margin:0;color:var(--ink);font:800 clamp(22px,4vw,30px) Manrope,Inter,sans-serif;line-height:1.2;overflow-wrap:anywhere}
+.markio-announcement-message{margin:0;color:var(--ink);font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.markio-announcement-date{color:var(--muted);font-size:11px}
+.markio-announcement-dialog .market-primary{justify-self:start;min-width:150px}
+@media(max-width:600px){.markio-announcement-backdrop{align-items:end;padding:12px}.markio-announcement-dialog{width:100%;max-height:82dvh;padding:22px;border-radius:20px}.markio-announcement-dialog .market-primary{width:100%}}
