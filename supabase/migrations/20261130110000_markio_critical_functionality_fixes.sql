@@ -127,6 +127,13 @@ begin
 end;
 $function$;
 
+-- Extend the existing request type constraint without changing the existing request types.
+alter table public.marketplace_account_requests
+  drop constraint if exists marketplace_account_requests_request_type_check;
+alter table public.marketplace_account_requests
+  add constraint marketplace_account_requests_request_type_check
+  check (request_type = any(array['deactivation','deletion','support','admin_privilege']::text[]));
+
 -- Existing Account Requests are deactivation, deletion and support. Admin privilege
 -- requests are a separate request type and can only be reviewed by the Super Admin.
 drop policy if exists "Admins update account requests" on public.marketplace_account_requests;
