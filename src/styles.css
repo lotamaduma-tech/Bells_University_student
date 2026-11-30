@@ -510,3 +510,34 @@ button,.market-product,.market-settings-list button{transition:background-color 
 
 .market-account-profile-actions{display:flex;gap:9px;flex-wrap:wrap}
 @media(max-width:600px){.market-account-profile-actions{display:grid;grid-template-columns:1fr}.market-account-profile-actions .market-secondary{width:100%}}
+
+
+/* MARKIO signup policy agreement */
+.bloom-form .bloom-terms{
+  display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:12px;
+  width:100%;margin:4px 0 2px;padding:15px 16px;border:1px solid #dce6dc;
+  border-radius:13px;background:#f6f9f5;color:#48564c;font-size:12px;font-weight:500;
+  line-height:1.7;cursor:pointer;
+}
+.bloom-form .bloom-terms:focus-within{border-color:#7ca58a;box-shadow:0 0 0 3px rgba(50,118,83,.1)}
+.bloom-form .bloom-terms .bloom-terms-checkbox{
+  appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:19px;height:19px;
+  min-width:19px;margin:2px 0 0;padding:0;border:1.5px solid #9aa99d;border-radius:5px;
+  background:#fff;cursor:pointer;
+}
+.bloom-form .bloom-terms .bloom-terms-checkbox::before{
+  content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;
+  transform:rotate(-45deg) scale(0);transition:transform .12s ease;
+}
+.bloom-form .bloom-terms .bloom-terms-checkbox:checked{border-color:#174b35;background:#174b35}
+.bloom-form .bloom-terms .bloom-terms-checkbox:checked::before{transform:rotate(-45deg) scale(1)}
+.bloom-form .bloom-terms .bloom-terms-checkbox:focus-visible{outline:3px solid #8ab49a;outline-offset:3px}
+.bloom-form .bloom-terms .bloom-terms-copy{min-width:0}
+.bloom-form .bloom-terms .bloom-terms-copy button{
+  display:inline;padding:0;border:0;background:transparent;color:#174b35;font-size:inherit;
+  font-weight:750;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;
+}
+.bloom-form .bloom-terms .bloom-terms-copy button:hover{color:#327653}
+@media(min-width:761px){.bloom-form .bloom-terms{max-width:100%;padding:16px 18px;font-size:13px;gap:13px}}
+@media(max-width:480px){.bloom-form .bloom-terms{padding:13px 12px;gap:10px;font-size:11px;line-height:1.65}}
+@media(prefers-reduced-motion:reduce){.bloom-form .bloom-terms .bloom-terms-checkbox::before{transition:none}}
