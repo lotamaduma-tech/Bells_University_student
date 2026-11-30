@@ -1,7 +1,5 @@
 -- MARKIO: restore secure announcement publishing, optional signup photos,
 -- record legal acceptance, keep admin search empty until a query, and scope role requests.
-begin;
-
 -- The announcement RPC was changed to SECURITY INVOKER while direct INSERT on
 -- markio_announcements is revoked and no INSERT policy exists. Keep direct table
 -- writes blocked; restore the narrowly guarded SECURITY DEFINER RPC instead.
@@ -208,4 +206,3 @@ create trigger markio_record_legal_acceptance
 after insert on auth.users
 for each row execute function public.record_markio_legal_acceptance_on_signup();
 
-commit;
