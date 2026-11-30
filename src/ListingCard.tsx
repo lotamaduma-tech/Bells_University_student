@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent, type MouseEvent } from 'react';
-import { MoreHorizontal, Pin, Share2, Trash2, ShoppingCart, Flag, MessageCircle } from 'lucide-react';
+import { MoreHorizontal, Pin, Share2, Trash2, ShoppingCart, Flag } from 'lucide-react';
 
 export type MarketplaceCardListing = {
   id:string; title:string; price_ngn:number; image_paths:string[]; availability:string;
@@ -44,7 +44,6 @@ export default function ListingCard({item,imageUrl,saved,isOwner,money,onOpen,on
   useEffect(()=>{if(!menuOpen)return;const close=(event:PointerEvent)=>{if(!menuRef.current?.contains(event.target as Node))setMenuOpen(false)};const key=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenuOpen(false)};document.addEventListener('pointerdown',close);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',key)}},[menuOpen]);
   useEffect(()=>()=>clearTimer(),[]);
   const act=(fn:()=>void)=>{setMenuOpen(false);fn()};
-  const shareWhatsApp=()=>{const url=new URL('/l/'+item.id,window.location.origin);const text=encodeURIComponent('Found this on MARKIO: '+item.title+' — '+money(item.price_ngn)+' '+url.toString());window.open('https://wa.me/?text='+text,'_blank','noopener,noreferrer')};
   return <article className="market-product listing-action-card" onTouchStart={startPress} onTouchMove={movePress} onTouchEnd={endPress} onTouchCancel={endPress} onContextMenu={handleContext}>
     <button className="market-product-image" onClick={()=>{if(suppressClickRef.current)return;onOpen()}} aria-label={'View '+item.title}>
       {imageUrl?<img src={imageUrl} alt={item.title}/>:<span className="product-placeholder">No image</span>}
@@ -55,7 +54,7 @@ export default function ListingCard({item,imageUrl,saved,isOwner,money,onOpen,on
     <button className="product-copy" onClick={()=>{if(suppressClickRef.current)return;onOpen()}}><strong>{item.title}</strong><b>{money(item.price_ngn)}</b><small>{item.store?.store_name||'Student seller'}</small></button>
     {item.store&&<button className="market-store-link" onClick={onOpenSeller}>View store <span aria-hidden>→</span></button>}
     {menuOpen&&<div className="listing-context-menu" ref={menuRef} role="menu" aria-label="Listing actions">
-      {isOwner?<><button role="menuitem" onClick={()=>act(onEditPrice)}>Edit price</button><button role="menuitem" onClick={()=>act(onPin)}><Pin size={15}/>{item.is_pinned?'Unpin listing':'Pin listing'}</button><button role="menuitem" onClick={()=>act(shareWhatsApp)}><MessageCircle size={15}/>Share to WhatsApp</button><button role="menuitem" onClick={()=>act(onShare)}><Share2 size={15}/>Share listing</button><button role="menuitem" className="danger" onClick={()=>act(onDelete)}><Trash2 size={15}/>Delete listing</button></>:<><button role="menuitem" onClick={()=>act(onAddToCart)}><ShoppingCart size={15}/>Add to cart</button><button role="menuitem" onClick={()=>act(shareWhatsApp)}><MessageCircle size={15}/>Share to WhatsApp</button><button role="menuitem" onClick={()=>act(onShare)}><Share2 size={15}/>Share listing</button><button role="menuitem" onClick={()=>act(onReport)}><Flag size={15}/>Report listing</button></>}
+      {isOwner?<><button role="menuitem" onClick={()=>act(onEditPrice)}>Edit price</button><button role="menuitem" onClick={()=>act(onPin)}><Pin size={15}/>{item.is_pinned?'Unpin listing':'Pin listing'}</button><button role="menuitem" onClick={()=>act(onShare)}><Share2 size={15}/>Share listing</button><button role="menuitem" className="danger" onClick={()=>act(onDelete)}><Trash2 size={15}/>Delete listing</button></>:<><button role="menuitem" onClick={()=>act(onAddToCart)}><ShoppingCart size={15}/>Add to cart</button><button role="menuitem" onClick={()=>act(shareWhatsApp)}><MessageCircle size={15}/>Share to WhatsApp</button><button role="menuitem" onClick={()=>act(onShare)}><Share2 size={15}/>Share listing</button><button role="menuitem" onClick={()=>act(onReport)}><Flag size={15}/>Report listing</button></>}
     </div>}
   </article>;
 }
