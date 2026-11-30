@@ -126,7 +126,7 @@ begin
     where p.display_name ilike '%'||trim(search_text)||'%'
        or p.username ilike '%'||trim(search_text)||'%'
     order by p.display_name nulls last
-    limit 50;
+    limit 100;
 end;
 $function$;
 
