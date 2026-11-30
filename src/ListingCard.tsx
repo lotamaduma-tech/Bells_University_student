@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent, type MouseEvent } from 'react';
-import { Bookmark, MoreHorizontal, Pin, Share2, Trash2, ShoppingCart, Flag, MessageCircle } from 'lucide-react';
+import { MoreHorizontal, Pin, Share2, Trash2, ShoppingCart, Flag, MessageCircle } from 'lucide-react';
 
 export type MarketplaceCardListing = {
   id:string; title:string; price_ngn:number; image_paths:string[]; availability:string;
@@ -9,11 +9,9 @@ export type MarketplaceCardListing = {
 type Props = {
   item:MarketplaceCardListing;
   imageUrl:string;
-  saved:boolean;
   isOwner:boolean;
   money:(value:number)=>string;
   onOpen:()=>void;
-  onSave:()=>void;
   onShare:()=>void;
   onAddToCart:()=>void;
   onReport:()=>void;
@@ -53,7 +51,6 @@ export default function ListingCard({item,imageUrl,saved,isOwner,money,onOpen,on
       <span className={'availability '+(item.availability==='available'?'':'muted')}>{item.availability==='available'?'Available':item.availability}</span>
       {item.is_pinned&&<span className="listing-pinned-label"><Pin size={11}/> Pinned</span>}
     </button>
-    <button className="save-product" onClick={onSave} aria-label={saved?'Remove saved listing':'Save listing'}><Bookmark size={16} fill={saved?'currentColor':'none'}/></button>
     <button className="listing-more-button" onClick={()=>setMenuOpen(v=>!v)} aria-label="Listing actions" aria-expanded={menuOpen}><MoreHorizontal size={18}/></button>
     <button className="product-copy" onClick={()=>{if(suppressClickRef.current)return;onOpen()}}><strong>{item.title}</strong><b>{money(item.price_ngn)}</b><small>{item.store?.store_name||'Student seller'}</small></button>
     {item.store&&<button className="market-store-link" onClick={onOpenSeller}>View store <span aria-hidden>→</span></button>}
