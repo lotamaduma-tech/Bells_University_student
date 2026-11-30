@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { ArrowLeft, Bell, Eye, LockKeyhole, UserRound, Shield, Trash2, PauseCircle, FileText, Save, LifeBuoy, Camera, Share2, UserCog } from 'lucide-react';
+import { ArrowLeft, Bell, Eye, LockKeyhole, UserRound, Shield, Trash2, PauseCircle, FileText, Save, LifeBuoy, Camera, Share2, UserCog, Store } from 'lucide-react';
 import { supabase } from './lib/supabase';
 
 type Props={displayName:string;onBack:()=>void;onLegal:()=>void;onNameChange:(name:string)=>void;onNotice:(message:string)=>void;onError:(message:string)=>void;isSeller:boolean;isAdmin:boolean;profilePhotoUrl:string;coverPhotoUrl:string;onProfilePhoto:(event:ChangeEvent<HTMLInputElement>)=>void;onCoverPhoto:(event:ChangeEvent<HTMLInputElement>)=>void;onShareProfile:()=>void};
