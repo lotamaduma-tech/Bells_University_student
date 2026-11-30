@@ -456,3 +456,24 @@ button,.market-product,.market-settings-list button{transition:background-color 
 .market-admin-search-row .market-secondary{min-height:44px}
 .market-profile-page-heading{align-items:flex-start}
 @media(max-width:600px){.market-profile-page-heading{gap:10px}.market-profile-page-heading>div{min-width:0}.market-profile-page-heading .market-icon-button{flex:0 0 40px}.market-admin-search-row{display:grid;grid-template-columns:1fr}.market-admin-search-row .market-secondary{width:100%}.market-account-cover{height:130px}}
+
+
+/* Dedicated-page navigation: sticky back-only header */
+.market-topbar-back-only{position:sticky;top:0;z-index:90;justify-content:flex-start;min-height:58px;padding-top:9px;padding-bottom:9px;background:rgba(250,251,248,.96);backdrop-filter:blur(12px)}
+.market-topbar-back-only .market-back-button{margin:0;min-height:40px}
+.market-content>.market-back-button:first-child{display:none}
+.market-settings-page>.market-back-button,.market-legal-page>.market-back-button,.market-legal-document>.market-back-button,.market-seller-profile-page>.market-back-button{display:none}
+.market-personal-greeting{letter-spacing:.01em}
+.market-seller-discovery{max-width:1120px;margin:0 auto}
+.market-seller-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.market-seller-card{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0}
+.market-seller-card-avatar{width:62px;height:62px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#edf2eb;color:var(--green);font-size:22px;font-weight:800}
+.market-seller-card-avatar img{width:100%;height:100%;object-fit:cover}
+.market-seller-card-copy{display:grid;gap:4px;min-width:0}
+.market-seller-card-copy h2{margin:0;color:var(--ink);font-size:15px}
+.market-seller-card-copy small{color:var(--muted);font-size:11px}
+.market-seller-card-copy strong{margin-top:5px;color:var(--green);font-size:12px}
+.market-seller-card-copy p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.market-seller-card>.market-primary{margin-top:auto;align-self:flex-start}
+@media(max-width:850px){.market-seller-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.market-seller-grid{grid-template-columns:1fr;gap:10px}.market-seller-card{padding:15px}.market-topbar-back-only{min-height:54px}}
