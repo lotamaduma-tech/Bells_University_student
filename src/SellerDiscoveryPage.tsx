@@ -13,15 +13,16 @@ export default function SellerDiscoveryPage({onOpen}:{onOpen:(seller:Seller)=>vo
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState('');
  const load=async()=>{
-  if(!supabase){setError('MARKIO is not connected to its marketplace database.');setLoading(false);return}
+  const client=supabase;
+  if(!client){setError('MARKIO is not connected to its marketplace database.');setLoading(false);return}
   setLoading(true);setError('');
   try{
-   const {data:stores,error:storeError}=await supabase.from('seller_profiles').select('user_id,store_name,description,whatsapp_phone,status,logo_path,cover_path,gallery_paths').eq('status','approved').order('created_at',{ascending:false});
+   const {data:stores,error:storeError}=await client.from('seller_profiles').select('user_id,store_name,description,whatsapp_phone,status,logo_path,cover_path,gallery_paths').eq('status','approved').order('created_at',{ascending:false});
    if(storeError)throw storeError;
    const rows=(stores||[]) as Seller[];
    if(!rows.length){setCards([]);return}
    const ids=rows.map(row=>row.user_id);
-   const {data:profiles,error:profileError}=await supabase.from('profiles').select('id,display_name,username,photo_path').in('id',ids).eq('public_profile_enabled',true);
+   const {data:profiles,error:profileError}=await client.from('profiles').select('id,display_name,username,photo_path').in('id',ids).eq('public_profile_enabled',true);
    if(profileError)throw profileError;
    const visible=(profiles||[]) as Profile[];
    const byId=new Map(visible.map(profile=>[profile.id,profile]));
@@ -29,7 +30,7 @@ export default function SellerDiscoveryPage({onOpen}:{onOpen:(seller:Seller)=>vo
     const profile=byId.get(seller.user_id)!;
     let photoUrl='';
     if(profile.photo_path){
-     const {data}=await supabase.storage.from('bloom-profile-photos').createSignedUrl(profile.photo_path,3600);
+     const {data}=await client.storage.from('bloom-profile-photos').createSignedUrl(profile.photo_path,3600);
      photoUrl=data?.signedUrl||'';
     }
     return {seller,profile,photoUrl:photoUrl||storeImage(seller.logo_path)};
