@@ -189,8 +189,8 @@ declare
   privacy_version_value text := new.raw_user_meta_data->>'markio_privacy_version';
 begin
   if accepted_terms <> 'true'
-    or terms_version_value is null
-    or privacy_version_value is null then
+    or terms_version_value <> '2026-11-30'
+    or privacy_version_value <> '2026-11-30' then
     raise exception 'MARKIO Terms of Service and Privacy Policy acceptance is required';
   end if;
   insert into public.marketplace_legal_acceptances(user_id,terms_version,privacy_version)
