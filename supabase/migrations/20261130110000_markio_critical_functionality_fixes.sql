@@ -96,7 +96,7 @@ begin
     recipient_id,actor_id,kind,category,title,body,target_path,dedupe_key,metadata
   ) values(
     p_recipient,p_actor,p_kind,p_category,p_title,
-    left(coalesce(p_body,''),1000),coalesce(p_path,'/'),p_dedupe,coalesce(p_metadata,'{}'::jsonb)
+    case when p_category='announcements' then coalesce(p_body,'') else left(coalesce(p_body,''),1000) end,coalesce(p_path,'/'),p_dedupe,coalesce(p_metadata,'{}'::jsonb)
   ) on conflict(recipient_id,dedupe_key) do nothing;
 end;
 $function$;
