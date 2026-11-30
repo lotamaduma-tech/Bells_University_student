@@ -35,13 +35,15 @@ export default function SellerDiscoveryPage({onOpen,compact=false,onViewAll}:{on
     }
     return {seller,profile,photoUrl:photoUrl||storeImage(seller.logo_path)};
    }));
-   setCards(next);
+   const shuffled=next.slice();
+   for(let index=shuffled.length-1;index>0;index--){const swap=Math.floor(Math.random()*(index+1));[shuffled[index],shuffled[swap]]=[shuffled[swap],shuffled[index]]}
+   setCards(compact?shuffled.slice(0,4):shuffled);
   }catch(e){setError(e instanceof Error?e.message:'Seller profiles could not be loaded.')}
   finally{setLoading(false)}
  };
  useEffect(()=>{void load()},[]);
  return <section className={compact?"market-seller-discovery market-seller-discovery-compact":"market-seller-discovery"}>
-  {compact?<div className="market-section-head"><div><span className="market-kicker">CAMPUS BUSINESSES</span><h2>Student businesses to explore</h2></div><button className="market-link" onClick={onViewAll}>View all sellers <ArrowRight size={15}/></button></div>:<div className="market-page-heading"><span className="market-kicker">BELLS UNIVERSITY BUSINESSES</span><h1>Discover student sellers</h1><p>Explore approved student businesses and support the people building them on campus.</p></div>}
+  {compact?<div className="market-section-head"><div><span className="market-kicker">STUDENT COMMUNITY</span><h2>Student sellers to discover</h2></div><button className="market-link" onClick={onViewAll}>Explore all <ArrowRight size={15}/></button></div>:<div className="market-page-heading"><span className="market-kicker">BELLS UNIVERSITY BUSINESSES</span><h1>Discover student sellers</h1><p>Explore approved student businesses and support the people building them on campus.</p></div>}
   {loading?<div className="market-empty">Loading student sellers…</div>:error?<div className="market-empty" role="alert"><Store size={26}/><h3>Seller profiles could not load</h3><p>{error}</p><button className="market-secondary" onClick={()=>void load()}><RefreshCw size={15}/> Try again</button></div>:cards.length?<div className="market-seller-grid">{cards.map(({seller,profile,photoUrl})=><article className="market-seller-card" key={seller.user_id}><div className="market-seller-card-avatar">{photoUrl?<img src={photoUrl} alt={profile.display_name}/>:<span>{(profile.display_name||seller.store_name).slice(0,1).toUpperCase()}</span>}</div><div className="market-seller-card-copy"><h2>{profile.display_name||seller.store_name}</h2><small>@{profile.username}</small><strong>{seller.store_name}</strong><p>{seller.description||'Student-owned business at Bells University.'}</p></div><button className="market-primary" onClick={()=>onOpen(seller)}>View profile <ArrowRight size={15}/></button></article>)}</div>:<div className="market-empty"><Users size={28}/><h3>No public seller profiles yet</h3><p>Approved sellers who enable public profile sharing will appear here.</p></div>}
  </section>;
 }
