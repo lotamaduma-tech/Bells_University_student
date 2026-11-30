@@ -3,7 +3,7 @@ import { ArrowLeft, Package, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import MarkioLogo from './MarkioLogo';
 
-type Profile={id:string;display_name:string;username:string;photo_path:string|null;public_profile_enabled:boolean};
+type Profile={id:string;display_name:string;username:string;photo_path:string|null;public_profile_enabled:boolean;bio?:string|null};
 type Store={user_id:string;store_name:string;description:string;cover_path:string|null;status:string};
 type Listing={id:string;title:string;description:string;category:string;price_ngn:number;image_paths:string[];availability:string};
 
