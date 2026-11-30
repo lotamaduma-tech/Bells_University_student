@@ -433,3 +433,111 @@ button,.market-product,.market-settings-list button{transition:background-color 
 @media(max-width:900px){.market-featured-stores{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.market-featured-stores{grid-template-columns:1fr;gap:9px}.market-featured-store{padding:13px}.market-related-products{margin-top:22px;padding-top:20px}}
 @media(prefers-reduced-motion:reduce){.market-featured-store{transition:none}.market-featured-store:hover{transform:none}}
+
+
+/* MARKIO announcement dialog */
+.markio-announcement-backdrop{z-index:1100}
+.markio-announcement-dialog{width:min(100%,520px);max-height:min(86dvh,760px);overflow:auto;display:grid;gap:13px}
+.markio-announcement-dialog h2{margin:0;color:var(--ink);font:800 clamp(22px,4vw,30px) Manrope,Inter,sans-serif;line-height:1.2;overflow-wrap:anywhere}
+.markio-announcement-message{margin:0;color:var(--ink);font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.markio-announcement-date{color:var(--muted);font-size:11px}
+.markio-announcement-dialog .market-primary{justify-self:start;min-width:150px}
+@media(max-width:600px){.markio-announcement-backdrop{align-items:end;padding:12px}.markio-announcement-dialog{width:100%;max-height:82dvh;padding:22px;border-radius:20px}.markio-announcement-dialog .market-primary{width:100%}}
+
+/* Account information and profile header refinements */
+.market-account-information{padding-bottom:18px}
+.market-account-photo{width:88px;height:88px;margin:0 0 18px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#edf2eb;color:var(--green);font-size:28px;font-weight:800}
+.market-account-photo img{width:100%;height:100%;object-fit:cover}
+.market-account-cover{height:170px;margin:4px 0 14px;overflow:hidden;border-radius:13px;background:#edf2eb;display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px}
+.market-account-cover img{width:100%;height:100%;object-fit:cover}
+.market-personal-greeting{margin:2px 0 12px;color:var(--muted);font-size:13px;font-weight:650}
+.market-admin-search-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.market-admin-search-row .market-admin-user-search{margin:0;flex:1;min-width:min(100%,240px)}
+.market-admin-search-row .market-secondary{min-height:44px}
+.market-profile-page-heading{align-items:flex-start}
+@media(max-width:600px){.market-profile-page-heading{gap:10px}.market-profile-page-heading>div{min-width:0}.market-profile-page-heading .market-icon-button{flex:0 0 40px}.market-admin-search-row{display:grid;grid-template-columns:1fr}.market-admin-search-row .market-secondary{width:100%}.market-account-cover{height:130px}}
+
+
+/* Dedicated-page navigation: sticky back-only header */
+.market-topbar-back-only{position:sticky;top:0;z-index:90;justify-content:flex-start;min-height:58px;padding-top:9px;padding-bottom:9px;background:rgba(250,251,248,.96);backdrop-filter:blur(12px)}
+.market-topbar-back-only .market-back-button{margin:0;min-height:40px}
+.market-content>.market-back-button:first-child{display:none}
+.market-settings-page:not(.market-account-information)>.market-back-button,.market-legal-page>.market-back-button,.market-legal-document>.market-back-button,.market-seller-profile-page>.market-back-button{display:none}
+.market-personal-greeting{letter-spacing:.01em}
+.market-seller-discovery{max-width:1120px;margin:0 auto}
+.market-seller-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.market-seller-card{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0}
+.market-seller-card-avatar{width:62px;height:62px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#edf2eb;color:var(--green);font-size:22px;font-weight:800}
+.market-seller-card-avatar img{width:100%;height:100%;object-fit:cover}
+.market-seller-card-copy{display:grid;gap:4px;min-width:0}
+.market-seller-card-copy h2{margin:0;color:var(--ink);font-size:15px}
+.market-seller-card-copy small{color:var(--muted);font-size:11px}
+.market-seller-card-copy strong{margin-top:5px;color:var(--green);font-size:12px}
+.market-seller-card-copy p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.market-seller-card>.market-primary{margin-top:auto;align-self:flex-start}
+@media(max-width:850px){.market-seller-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.market-seller-grid{grid-template-columns:1fr;gap:10px}.market-seller-card{padding:15px}.market-topbar-back-only{min-height:54px}}
+
+
+/* Seller listing flow */
+.market-listing-upload-page,.market-listing-details-page{max-width:780px;margin:0 auto}
+.market-upload-dropzone{min-height:260px;padding:34px 20px;border:1.5px dashed #b9c9b8;border-radius:18px;background:#fbfcfa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--green);cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.market-upload-dropzone:hover{border-color:var(--green);background:#f4f7f2}
+.market-upload-dropzone input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.market-upload-icon{width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#eaf0e8}
+.market-upload-dropzone strong{font-size:15px;color:var(--ink)}
+.market-upload-dropzone small{max-width:340px;color:var(--muted);font-size:11px;line-height:1.5}
+.market-listing-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin:0 0 16px}
+.market-listing-preview{height:150px;overflow:hidden;border-radius:12px;background:#edf1eb}
+.market-listing-preview img{width:100%;height:100%;object-fit:cover}
+.market-detail-gallery{min-width:0}
+.market-detail-image{width:100%;min-height:260px;max-height:600px;aspect-ratio:1/1}
+.market-detail-image img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.market-upload-dropzone{min-height:220px;padding:26px 16px}.market-listing-preview{height:112px}.market-detail{grid-template-columns:minmax(0,1fr)}.market-detail-image{width:100%;max-height:64vh;min-height:280px;aspect-ratio:1/1}.market-detail-gallery{width:100%;margin-inline:-2px}}
+
+
+/* Compact mobile shopping cart */
+@media(max-width:600px){
+ .market-cart-list{gap:8px}
+ .market-cart-row{grid-template-columns:62px minmax(0,1fr);gap:8px;padding:10px}
+ .market-cart-thumb{grid-column:1;grid-row:1 / span 3;width:62px;height:64px}
+ .market-cart-row>div:nth-child(2){grid-column:2;grid-row:1;gap:3px}
+ .market-cart-row>div:nth-child(2) strong{font-size:12px;line-height:1.35}
+ .market-cart-row>div:nth-child(2) b{font-size:13px}
+ .market-cart-row>button{grid-column:2;justify-self:start;min-height:34px;padding:7px 10px}
+ .market-cart-row>button:last-child{justify-self:stretch}
+}
+
+.market-account-profile-actions{display:flex;gap:9px;flex-wrap:wrap}
+@media(max-width:600px){.market-account-profile-actions{display:grid;grid-template-columns:1fr}.market-account-profile-actions .market-secondary{width:100%}}
+
+
+/* MARKIO signup policy agreement */
+.bloom-form .bloom-terms{
+  display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:12px;
+  width:100%;margin:4px 0 2px;padding:15px 16px;border:1px solid #dce6dc;
+  border-radius:13px;background:#f6f9f5;color:#48564c;font-size:12px;font-weight:500;
+  line-height:1.7;cursor:pointer;
+}
+.bloom-form .bloom-terms:focus-within{border-color:#7ca58a;box-shadow:0 0 0 3px rgba(50,118,83,.1)}
+.bloom-form .bloom-terms .bloom-terms-checkbox{
+  appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:19px;height:19px;
+  min-width:19px;margin:2px 0 0;padding:0;border:1.5px solid #9aa99d;border-radius:5px;
+  background:#fff;cursor:pointer;
+}
+.bloom-form .bloom-terms .bloom-terms-checkbox::before{
+  content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;
+  transform:rotate(-45deg) scale(0);transition:transform .12s ease;
+}
+.bloom-form .bloom-terms .bloom-terms-checkbox:checked{border-color:#174b35;background:#174b35}
+.bloom-form .bloom-terms .bloom-terms-checkbox:checked::before{transform:rotate(-45deg) scale(1)}
+.bloom-form .bloom-terms .bloom-terms-checkbox:focus-visible{outline:3px solid #8ab49a;outline-offset:3px}
+.bloom-form .bloom-terms .bloom-terms-copy{min-width:0}
+.bloom-form .bloom-terms .bloom-terms-copy button{
+  display:inline;padding:0;border:0;background:transparent;color:#174b35;font-size:inherit;
+  font-weight:750;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;
+}
+.bloom-form .bloom-terms .bloom-terms-copy button:hover{color:#327653}
+@media(min-width:761px){.bloom-form .bloom-terms{max-width:100%;padding:16px 18px;font-size:13px;gap:13px}}
+@media(max-width:480px){.bloom-form .bloom-terms{padding:13px 12px;gap:10px;font-size:11px;line-height:1.65}}
+@media(prefers-reduced-motion:reduce){.bloom-form .bloom-terms .bloom-terms-checkbox::before{transition:none}}

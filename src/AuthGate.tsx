@@ -6,8 +6,10 @@ import App from './App';
 import MarkioLogo from './MarkioLogo';
 const PublicSellerProfile = lazy(()=>import('./PublicSellerProfile'));
 const PublicListingPage = lazy(()=>import('./PublicListingPage'));
+const LegalPages = lazy(()=>import('./LegalPages'));
+const LEGAL_VERSION='2026-11-30';
 
-type Stage = 'loading' | 'welcome' | 'auth' | 'confirm' | 'onboarding' | 'app' | 'public-profile' | 'public-listing';
+type Stage = 'loading' | 'welcome' | 'auth' | 'confirm' | 'onboarding' | 'app' | 'public-profile' | 'public-listing' | 'public-legal';
 const age16Date = () => { const d = new Date(); d.setFullYear(d.getFullYear()-16); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); };
 
 export default function AuthGate() {
@@ -24,6 +26,8 @@ export default function AuthGate() {
   const [bio,setBio] = useState('');
   const [photo,setPhoto] = useState<File|null>(null);
   const [photoPreview,setPhotoPreview] = useState('');
+  const [acceptedPolicies,setAcceptedPolicies] = useState(false);
+  const [legalSlug,setLegalSlug] = useState<string|null>(null);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   const [notice,setNotice] = useState('');
@@ -71,6 +75,7 @@ export default function AuthGate() {
     if (password.length < 6) { setError('Use a password with at least 6 characters.'); return; }
     if (authMode==='signup') {
       if (!displayName.trim() || !dob) { setError('Enter your name and date of birth to continue.'); return; }
+      if (!acceptedPolicies) { setError('Please agree to the Terms of Service and Privacy Policy before creating your account.'); return; }
       if (dob > age16Date()) { setError('MARKIO is for students aged 16 and above.'); return; }
     }
     setBusy(true);
@@ -78,7 +83,7 @@ export default function AuthGate() {
       if (authMode==='signup') {
         const {data,error:signUpError} = await supabase.auth.signUp({
           email:email.trim().toLowerCase(), password,
-          options:{data:{display_name:displayName.trim(),date_of_birth:dob}}
+          options:{data:{display_name:displayName.trim(),date_of_birth:dob,markio_terms_accepted:true,markio_terms_version:LEGAL_VERSION,markio_privacy_version:LEGAL_VERSION}}
         });
         if (signUpError) throw signUpError;
         if (!data.session) {
@@ -100,14 +105,14 @@ export default function AuthGate() {
   const finishProfile = async (event:FormEvent) => {
     event.preventDefault(); setError(''); setNotice('');
     if (!supabase || !session) { setError('Your session has expired. Please sign in again.'); return; }
-    if (!photo) { setError('Add a profile photo to continue.'); return; }
     if (!displayName.trim() || displayName.trim().length<2) { setError('Your display name must be at least 2 characters.'); return; }
     setBusy(true);
     try {
-      const extension = photo.type==='image/png'?'png':photo.type==='image/webp'?'webp':'jpg';
-      const path = session.user.id+'/'+crypto.randomUUID()+'.'+extension;
-      const {error:uploadError} = await supabase.storage.from('bloom-profile-photos').upload(path,photo,{contentType:photo.type,upsert:false});
-      if (uploadError) throw uploadError;
+      const path = photo ? session.user.id+'/'+crypto.randomUUID()+'.'+(photo.type==='image/png'?'png':photo.type==='image/webp'?'webp':'jpg') : null;
+      if(photo&&path){
+        const {error:uploadError} = await supabase.storage.from('bloom-profile-photos').upload(path,photo,{contentType:photo.type,upsert:false});
+        if(uploadError)throw uploadError;
+      }
       const {error:profileError} = await supabase.rpc('complete_profile',{
         display_name_value:displayName.trim(),
         bio_value:bio.trim(),
@@ -119,7 +124,7 @@ export default function AuthGate() {
         intention_value:'meaningful_relationship'
       });
       if (profileError) {
-        await supabase.storage.from('bloom-profile-photos').remove([path]);
+        if(path)await supabase.storage.from('bloom-profile-photos').remove([path]);
         throw profileError;
       }
       setStage('app');
@@ -201,17 +206,19 @@ export default function AuthGate() {
           {authMode==='signup'&&<><label>Your name<input required autoComplete="name" value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="What should we call you?" maxLength={50}/></label><label>Date of birth <small>For Bells University students aged 16+</small><input required type="date" max={age16Date()} value={dob} onChange={e=>setDob(e.target.value)}/></label></>}
           <label>Email address<div className="bloom-input-wrap"><Mail size={17}/><input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></div></label>
           <label>Password<div className="bloom-input-wrap"><LockKeyhole size={17}/><input required type="password" autoComplete={authMode==='signup'?'new-password':'current-password'} minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters"/></div></label>
+          {authMode==='signup'&&<label className="bloom-terms"><input className="bloom-terms-checkbox" type="checkbox" checked={acceptedPolicies} onChange={e=>setAcceptedPolicies(e.target.checked)}/><span className="bloom-terms-copy">I agree to MARKIO's <button type="button" onClick={()=>{setLegalSlug('terms-of-service');setStage('public-legal')}}>Terms of Service</button> and <button type="button" onClick={()=>{setLegalSlug('privacy-policy');setStage('public-legal')}}>Privacy Policy</button>.</span></label>}
           {error&&<p className="bloom-error" role="alert">{error}</p>}
           {clientMissing&&<p className="bloom-setup-note">Backend connection is pending. The form will work after the dedicated Supabase project and environment values are configured.</p>}
           <button className="bloom-cta" disabled={busy||clientMissing}>{busy?<LoaderCircle className="bloom-spinner"/>:authMode==='signup'?'Create my account':'Log in'} {!busy&&<ArrowRight size={17}/>}</button>
         </form>
         <p className="bloom-legal">By continuing, you agree to treat other members respectfully and use MARKIO responsibly.</p>
       </section>}
+      {stage==='public-legal'&&<Suspense fallback={<section className="bloom-form-panel">Loading policy…</section>}><LegalPages slug={legalSlug} onBack={()=>setStage('auth')} onSelect={setLegalSlug} onIndex={()=>setLegalSlug(null)}/></Suspense>}
       {stage==='confirm'&&<section className="bloom-form-panel bloom-confirm-panel"><div className="bloom-confirm-icon"><Mail size={26}/></div><p className="bloom-eyebrow">ONE QUICK CHECK</p><h1>Check your inbox.</h1><p className="bloom-form-intro">{notice||'Use the verification link we emailed you, then log in to finish your profile.'}</p><button className="bloom-cta" onClick={()=>{setStage('auth');setAuthMode('login');setPassword('');setError('')}}>Back to log in <ArrowRight size={17}/></button><button className="bloom-text-btn" onClick={()=>{setStage('welcome');setNotice('')}}>Return home</button></section>}
       {stage==='onboarding'&&<section className="bloom-form-panel bloom-onboarding-panel">
         <div className="bloom-progress"><span/><span/><span/></div><p className="bloom-eyebrow"><Sparkles size={14}/> SET UP YOUR MARKETPLACE PROFILE</p><h1>Let’s make it <em>you.</em></h1><p className="bloom-form-intro">Set up your buyer profile so your campus marketplace account is ready.</p>
         <form className="bloom-form" onSubmit={finishProfile}>
-          <label className="bloom-photo-upload"><input type="file" accept="image/jpeg,image/png,image/webp" onChange={updatePhoto}/>{photoPreview?<img src={photoPreview} alt="Profile preview"/>:<span className="bloom-photo-placeholder"><Camera size={25}/><strong>Add your profile photo</strong><small>JPG, PNG or WebP · up to 5 MB</small></span>}<span className="bloom-photo-edit"><Camera size={15}/></span></label>
+          <label className="bloom-photo-upload"><input type="file" accept="image/jpeg,image/png,image/webp" onChange={updatePhoto}/>{photoPreview?<img src={photoPreview} alt="Profile preview"/>:<span className="bloom-photo-placeholder"><Camera size={25}/><strong>Add a profile photo (optional)</strong><small>You can upload one later in Account Information · JPG, PNG or WebP · up to 5 MB</small></span>}<span className="bloom-photo-edit"><Camera size={15}/></span></label>
           <label>Display name<input required value={displayName} onChange={e=>setDisplayName(e.target.value)} maxLength={50} placeholder="Your name"/></label>
           <label>About you<textarea value={bio} onChange={e=>setBio(e.target.value)} maxLength={500} placeholder="What would you want someone to know about you?"/></label>
           <p className="bloom-legal">Your date of birth stays private. You can add your business details later if you become a seller.</p>
