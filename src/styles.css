@@ -669,3 +669,5 @@ button,.market-product,.market-settings-list button{transition:background-color 
  .markio-mobile-contact-bar button:last-child{flex:0 0 48px;border:1px solid #dce5dc;background:#fff;color:var(--green)}
 }
 @media(prefers-reduced-motion:reduce){.markio-product-main-image>img,.markio-related-card,.markio-related-image img{animation:none;transition:none}.markio-related-card:hover{transform:none}}
+
+.market-page-detail .market-main{margin-left:0}
