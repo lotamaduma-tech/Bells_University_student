@@ -53,7 +53,7 @@ export default function AuthGate() {
       if (!alive || currentRevision !== revision) return;
       if (profileError) {
         setError('We could not verify your MARKIO profile right now. Your sign-in session is still active. Please retry shortly.');
-        setStage('onboarding');
+        setStage(current => current === 'app' ? 'app' : 'onboarding');
       } else if (data?.status === 'active') {
         setError('');
         setDisplayName(data.display_name || next.user.user_metadata?.display_name || '');
@@ -67,7 +67,8 @@ export default function AuthGate() {
 
     // Supabase emits INITIAL_SESSION after subscription. Keep its callback synchronous:
     // follow-up profile requests run on the next task, outside the auth lock.
-    const {data:{subscription}} = client.auth.onAuthStateChange((_event,next) => {
+    const {data:{subscription}} = client.auth.onAuthStateChange((event,next) => {
+      if (event === 'TOKEN_REFRESHED') { setSession(next); return; }
       const timer = window.setTimeout(() => {
         pendingTimers.delete(timer);
         void syncSession(next);
