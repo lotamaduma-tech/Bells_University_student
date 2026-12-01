@@ -441,9 +441,13 @@ button,.market-product,.market-settings-list button{transition:background-color 
 .markio-announcement-dialog h2{flex:0 0 auto;margin:0;color:var(--ink);font:800 clamp(24px,4vw,34px) Manrope,Inter,sans-serif;line-height:1.2;overflow-wrap:anywhere}
 .markio-announcement-message{margin:0;color:var(--ink);font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
 .markio-announcement-date{flex:0 0 auto;color:var(--muted);font-size:12px}
-.markio-announcement-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 8px 10px 0;scrollbar-gutter:stable}
+.markio-announcement-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--green2) #edf1ed;padding:2px 8px 10px 0}
+.markio-announcement-content::-webkit-scrollbar{width:7px}
+.markio-announcement-content::-webkit-scrollbar-track{background:#edf1ed;border-radius:999px}
+.markio-announcement-content::-webkit-scrollbar-thumb{background:var(--green2);border-radius:999px;border:1px solid #edf1ed}
+.markio-announcement-content::-webkit-scrollbar-thumb:hover{background:var(--green)}
 .markio-announcement-close{flex:0 0 auto;width:100%;min-height:50px;justify-content:center}
-@media(max-width:600px){.markio-announcement-backdrop{padding:0;place-items:stretch}.markio-announcement-dialog{width:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;border:0;border-radius:0;padding:calc(26px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));gap:17px}.markio-announcement-dialog .markio-announcement-close{width:100%;min-height:52px}}
+@media(max-width:600px){.markio-announcement-backdrop{padding:0;place-items:stretch}.markio-announcement-dialog{width:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;border:0;border-radius:0;padding:calc(26px + env(safe-area-inset-top)) 22px calc(104px + env(safe-area-inset-bottom));gap:17px}.markio-announcement-dialog .markio-announcement-close{width:100%;min-height:52px}}
 @media(prefers-reduced-motion:reduce){.markio-announcement-backdrop{backdrop-filter:none}}
 
 /* Account information and profile header refinements */

@@ -37,26 +37,51 @@ export default function AuthGate() {
     if (!supabase) { setStage('welcome'); return; }
     const client = supabase;
     let alive = true;
+    let revision = 0;
+    const pendingTimers = new Set<number>();
     const syncSession = async (next:Session|null) => {
+      const currentRevision = ++revision;
       if (!alive) return;
       setSession(next);
-      if (!next) { if (sharedParams.get('signin')!=='1' && sharedListingId && /^[0-9a-f-]{36}$/i.test(sharedListingId)) setStage('public-listing'); else if (sharedProfileId && /^[0-9a-f-]{36}$/i.test(sharedProfileId)) setStage('public-profile'); else setStage('welcome'); return; }
+      if (!next) {
+        if (sharedParams.get('signin')!=='1' && sharedListingId && /^[0-9a-f-]{36}$/i.test(sharedListingId)) setStage('public-listing');
+        else if (sharedProfileId && /^[0-9a-f-]{36}$/i.test(sharedProfileId)) setStage('public-profile');
+        else setStage('welcome');
+        return;
+      }
       const {data,error:profileError} = await client.from('profiles').select('status,display_name').eq('id',next.user.id).maybeSingle();
-      if (!alive) return;
+      if (!alive || currentRevision !== revision) return;
       if (profileError) {
-        setError('We could not load your MARKIO profile. Confirm the database setup is complete.');
-        setStage('onboarding');
+        setError('We could not verify your MARKIO profile right now. Your sign-in session is still active. Please retry shortly.');
+        setStage(current => current === 'app' ? 'app' : 'onboarding');
       } else if (data?.status === 'active') {
+        setError('');
         setDisplayName(data.display_name || next.user.user_metadata?.display_name || '');
         setStage('app');
       } else {
+        setError('');
         setDisplayName(next.user.user_metadata?.display_name || '');
         setStage('onboarding');
       }
     };
-    client.auth.getSession().then(({data}) => { if (!data.session && sharedParams.get('signin')!=='1' && sharedListingId && /^[0-9a-f-]{36}$/i.test(sharedListingId)) setStage('public-listing'); else if (!data.session && sharedProfileId && /^[0-9a-f-]{36}$/i.test(sharedProfileId)) setStage('public-profile'); else void syncSession(data.session); });
-    const {data:{subscription}} = client.auth.onAuthStateChange((_event,next) => { void syncSession(next); });
-    return () => { alive = false; subscription.unsubscribe(); };
+
+    // Supabase emits INITIAL_SESSION after subscription. Keep its callback synchronous:
+    // follow-up profile requests run on the next task, outside the auth lock.
+    const {data:{subscription}} = client.auth.onAuthStateChange((event,next) => {
+      if (event === 'TOKEN_REFRESHED') { setSession(next); return; }
+      const timer = window.setTimeout(() => {
+        pendingTimers.delete(timer);
+        void syncSession(next);
+      }, 0);
+      pendingTimers.add(timer);
+    });
+    return () => {
+      alive = false;
+      revision += 1;
+      pendingTimers.forEach(timer => window.clearTimeout(timer));
+      pendingTimers.clear();
+      subscription.unsubscribe();
+    };
   }, []);
 
   const updatePhoto = (event:ChangeEvent<HTMLInputElement>) => {
