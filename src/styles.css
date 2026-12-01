@@ -547,3 +547,125 @@ button,.market-product,.market-settings-list button{transition:background-color 
 @media(min-width:761px){.bloom-form .bloom-terms{max-width:100%;padding:16px 18px;font-size:13px;gap:13px}}
 @media(max-width:480px){.bloom-form .bloom-terms{padding:13px 12px;gap:10px;font-size:11px;line-height:1.65}}
 @media(prefers-reduced-motion:reduce){.bloom-form .bloom-terms .bloom-terms-checkbox::before{transition:none}}
+
+
+/* MARKIO premium product details */
+.market-page-detail .market-content{width:100%;max-width:none;margin:0;padding:26px clamp(18px,4.2vw,64px) 40px}
+.market-detail-topbar{position:sticky;top:0;z-index:100;min-height:62px;padding:10px clamp(18px,4.2vw,64px);border-bottom:1px solid rgba(31,67,48,.08);background:rgba(250,249,245,.94);backdrop-filter:blur(14px)}
+.market-detail-topbar .market-back-button{min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-size:12px;font-weight:700}
+.markio-product-details{width:min(100%,1320px);margin:0 auto;padding-bottom:28px;color:var(--ink)}
+.markio-product-detail-breadcrumb{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px;color:#89928b;font-size:11px}
+.markio-product-detail-breadcrumb button{display:inline-flex;align-items:center;gap:8px;padding:8px 0;border:0;background:transparent;color:var(--green);font-size:12px;font-weight:750}
+.markio-product-detail-breadcrumb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.markio-product-detail-breadcrumb i{padding:0 6px;color:#b7beb8;font-style:normal}
+.markio-product-detail-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);align-items:start;gap:clamp(28px,5vw,72px)}
+.markio-product-gallery{min-width:0}
+.markio-product-main-image{position:relative;display:grid;place-items:center;aspect-ratio:1.08/1;min-height:360px;max-height:680px;overflow:hidden;border:1px solid #e8ece6;border-radius:22px;background:#fff}
+.markio-product-main-image>img{display:block;width:100%;height:100%;max-height:680px;object-fit:contain;padding:clamp(14px,3vw,34px);animation:markio-product-image-in .24s ease both}
+@keyframes markio-product-image-in{from{opacity:.55;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+.markio-product-image-empty{display:grid;place-items:center;gap:12px;color:#91a196}
+.markio-product-image-empty span{font-size:12px}
+.markio-gallery-arrow{position:absolute;top:50%;display:grid;place-items:center;width:40px;height:40px;border:1px solid #e6ebe5;border-radius:50%;background:rgba(255,255,255,.94);color:var(--green);transform:translateY(-50%);box-shadow:0 5px 20px rgba(28,54,39,.08)}
+.markio-gallery-arrow.previous{left:14px}.markio-gallery-arrow.next{right:14px}
+.markio-gallery-count{position:absolute;right:16px;bottom:16px;padding:6px 10px;border-radius:999px;background:rgba(30,44,35,.72);color:#fff;font-size:10px;font-weight:700}
+.markio-save-product{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:42px;height:42px;border:1px solid #e7ebe6;border-radius:50%;background:rgba(255,255,255,.95);color:#5f6e63;box-shadow:0 4px 18px rgba(30,50,36,.07)}
+.markio-save-product.is-saved{color:#b34e59}
+.markio-product-thumbnails{display:flex;gap:10px;overflow-x:auto;padding:13px 1px 4px;scrollbar-width:thin}
+.markio-product-thumbnails button{flex:0 0 76px;width:76px;height:76px;padding:3px;overflow:hidden;border:1.5px solid #e8ece6;border-radius:12px;background:#fff}
+.markio-product-thumbnails button.active{border:2px solid var(--green)}
+.markio-product-thumbnails img{width:100%;height:100%;border-radius:8px;object-fit:cover}
+.markio-save-feedback{margin:8px 2px 0;color:var(--green2);font-size:11px}
+.markio-product-summary{min-width:0;padding:8px 0 0}
+.markio-product-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.markio-product-meta>span:first-child{color:var(--green2);font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.markio-product-featured{padding:5px 9px;border-radius:999px;background:#edf4ee;color:#426b4e;font-size:10px;font-weight:700}
+.markio-product-summary h1{margin:13px 0 10px;color:#202a23;font:800 clamp(27px,3vw,39px)/1.14 Manrope,Inter,sans-serif;letter-spacing:-1.25px;overflow-wrap:anywhere}
+.markio-product-price{margin:0;color:var(--green);font:800 clamp(25px,2.6vw,32px)/1.2 Manrope,Inter,sans-serif}
+.markio-product-divider{height:1px;margin:23px 0 20px;background:#e8ece6}
+.markio-product-description h2{margin:0 0 8px;color:#28342c;font:750 14px Manrope,Inter,sans-serif}
+.markio-product-description p{margin:0;color:#69746c;font-size:13px;line-height:1.85;overflow-wrap:anywhere;white-space:pre-wrap}
+.markio-product-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.markio-product-facts>div{display:grid;gap:6px;padding:13px 14px;border:1px solid #e9ede8;border-radius:12px;background:#fff}
+.markio-product-facts span{color:#8a948c;font-size:10px;font-weight:650}
+.markio-product-facts strong{color:#39463d;font-size:12px;overflow-wrap:anywhere}
+.markio-product-facts strong.is-available{color:#287044}
+.markio-seller-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid #e6ebe5;border-radius:15px;background:#fff}
+.markio-seller-avatar{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#eaf1e9;color:var(--green);font-size:15px;font-weight:800}
+.markio-seller-avatar img{width:100%;height:100%;object-fit:cover}
+.markio-seller-copy{display:grid;gap:3px;min-width:0;flex:1}
+.markio-seller-eyebrow{color:#909990;font-size:9px;font-weight:800;letter-spacing:.1em}
+.markio-seller-copy>strong{color:#26332a;font-size:13px;overflow-wrap:anywhere}
+.markio-seller-copy>small{color:#7c877e;font-size:10px}
+.markio-approved-seller{display:inline-flex;align-items:center;gap:4px;margin-top:2px;color:#34734b;font-size:10px;font-weight:700}
+.markio-seller-profile-link{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:8px 0 8px 6px;border:0;background:transparent;color:var(--green2);font-size:10px;font-weight:750}
+.markio-product-actions{display:flex;align-items:center;gap:9px;margin-top:16px}
+.markio-contact-seller,.markio-add-cart{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border-radius:11px;font-size:12px;font-weight:750}
+.markio-contact-seller{flex:1;border:1px solid var(--green);background:var(--green);color:#fff}
+.markio-add-cart{border:1px solid #dce5dc;background:#fff;color:var(--green)}
+.markio-product-icon-action{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #e5eae4;border-radius:11px;background:#fff;color:#526257}
+.markio-product-disclaimer{margin:12px 0 0;color:#929b93;font-size:10px;line-height:1.65}
+.markio-you-may-like{margin-top:54px;padding-top:29px;border-top:1px solid #e6ebe5}
+.markio-product-section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:17px}
+.markio-product-section-heading>div>span,.markio-detail-search>div>span{color:#7b8a7d;font-size:9px;font-weight:850;letter-spacing:.13em}
+.markio-product-section-heading h2,.markio-detail-search h2{margin:6px 0;color:#26332a;font:800 22px/1.2 Manrope,Inter,sans-serif;letter-spacing:-.55px}
+.markio-product-section-heading p,.markio-detail-search p{margin:0;color:#7a857c;font-size:11px;line-height:1.6}
+.markio-product-section-heading>button{display:inline-flex;align-items:center;gap:6px;padding:9px 0;border:0;background:transparent;color:var(--green2);font-size:11px;font-weight:750;white-space:nowrap}
+.markio-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.markio-related-card{display:flex;flex-direction:column;min-width:0;padding:10px 10px 13px;overflow:hidden;border:1px solid #e8ece6;border-radius:15px;background:#fff;text-align:left;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.markio-related-card:hover{transform:translateY(-2px);border-color:#d4dfd5;box-shadow:0 10px 28px rgba(24,64,40,.07)}
+.markio-related-image{display:grid;place-items:center;aspect-ratio:1.22/1;overflow:hidden;border-radius:10px;background:#f0f3ef;color:#8b9a8e}
+.markio-related-image img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.markio-related-card:hover .markio-related-image img{transform:scale(1.025)}
+.markio-related-category{margin-top:11px;color:#809083;font-size:9px;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+.markio-related-card>strong{margin-top:5px;color:#2b372e;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.markio-related-card>b{margin-top:8px;color:var(--green);font-size:14px}
+.markio-related-card>small{margin-top:4px;color:#879188;font-size:10px}
+.markio-related-loading,.markio-related-empty{padding:25px 15px;border:1px dashed #dce5dc;border-radius:14px;color:#7d897f;text-align:center;font-size:12px}
+.markio-detail-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);align-items:center;gap:28px;margin-top:38px;padding:25px 27px;border:1px solid #e7ece6;border-radius:18px;background:#f3f5f1}
+.markio-detail-search h2{font-size:19px}
+.markio-detail-search form{display:grid;gap:7px}
+.markio-detail-search form>label{color:#5c6a5f;font-size:10px;font-weight:750}
+.markio-detail-search-control{display:flex;align-items:center;gap:9px;min-width:0;padding:5px 6px 5px 13px;border:1px solid #dfe6de;border-radius:11px;background:#fff;color:#879389}
+.markio-detail-search-control input{flex:1;min-width:0;height:38px;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}
+.markio-detail-search-control button{min-height:38px;padding:0 15px;border:0;border-radius:8px;background:var(--green);color:#fff;font-size:11px;font-weight:750}
+.markio-detail-search form>small{color:#a13e3e;font-size:10px}
+.markio-mobile-contact-bar{display:none}
+@media(max-width:900px){.markio-product-detail-layout{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:25px}.markio-related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.markio-product-main-image{min-height:300px}}
+@media(max-width:700px){
+ .market-page-detail .market-content{padding:16px 15px calc(104px + env(safe-area-inset-bottom))}
+ .market-detail-topbar{min-height:56px;padding:8px 15px}
+ .market-detail-topbar .market-back-button{min-height:39px;padding:0 12px;font-size:11px}
+ .markio-product-detail-breadcrumb{margin-bottom:14px}
+ .markio-product-detail-breadcrumb span{font-size:10px}
+ .markio-product-detail-layout{grid-template-columns:minmax(0,1fr);gap:19px}
+ .markio-product-main-image{aspect-ratio:1/1;min-height:250px;max-height:480px;border-radius:17px}
+ .markio-product-main-image>img{padding:16px}
+ .markio-product-thumbnails{gap:8px;padding-top:10px}
+ .markio-product-thumbnails button{flex-basis:64px;width:64px;height:64px}
+ .markio-product-summary{padding-top:2px}
+ .markio-product-summary h1{margin:9px 0 7px;font-size:27px}
+ .markio-product-price{font-size:25px}
+ .markio-product-divider{margin:17px 0 15px}
+ .markio-product-description p{font-size:12px;line-height:1.8}
+ .markio-product-facts{gap:8px;margin:15px 0}
+ .markio-product-facts>div{padding:11px}
+ .markio-seller-card{gap:10px;padding:12px}
+ .markio-seller-avatar{flex-basis:42px;width:42px;height:42px}
+ .markio-seller-profile-link{font-size:10px}
+ .markio-product-actions{display:none}
+ .markio-you-may-like{margin-top:32px;padding-top:22px}
+ .markio-product-section-heading h2{font-size:20px}
+ .markio-product-section-heading p{max-width:240px}
+ .markio-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .markio-related-card{padding:8px 8px 11px;border-radius:12px}
+ .markio-related-image{aspect-ratio:1.05/1}
+ .markio-related-card>strong{font-size:11px}
+ .markio-related-card>b{font-size:13px}
+ .markio-detail-search{grid-template-columns:minmax(0,1fr);gap:15px;margin-top:27px;padding:18px 15px;border-radius:15px}
+ .markio-detail-search h2{font-size:18px}
+ .markio-mobile-contact-bar{position:fixed;right:0;bottom:0;left:0;z-index:95;display:flex;gap:9px;padding:10px 15px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e5ebe4;background:rgba(255,255,255,.97);backdrop-filter:blur(14px)}
+ .markio-mobile-contact-bar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:11px;font-size:12px;font-weight:750}
+ .markio-mobile-contact-bar button:first-child{flex:1;border:1px solid var(--green);background:var(--green);color:#fff}
+ .markio-mobile-contact-bar button:last-child{flex:0 0 48px;border:1px solid #dce5dc;background:#fff;color:var(--green)}
+}
+@media(prefers-reduced-motion:reduce){.markio-product-main-image>img,.markio-related-card,.markio-related-image img{animation:none;transition:none}.markio-related-card:hover{transform:none}}
