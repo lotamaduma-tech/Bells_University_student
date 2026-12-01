@@ -16,11 +16,11 @@ export type ProductDetailsListing = {
   status?:string;
   is_pinned?:boolean;
   store?:{
-    user_id?:string;
+    user_id:string;
     store_name:string;
     description:string;
-    whatsapp_phone?:string;
-    status?:string;
+    whatsapp_phone:string;
+    status:string;
     logo_path?:string|null;
     cover_path?:string|null;
     gallery_paths?:string[];
