@@ -103,8 +103,12 @@ export default function App({displayName,onSignOut,onProfileUpdate}:{displayName
    setListingStep('image');
   }catch(e){
    if(uploadedPaths.length){
-    const {error:cleanupError}=await supabase.storage.from('marketplace-images').remove(uploadedPaths);
-    if(cleanupError)console.error('MARKIO product upload cleanup failed:',cleanupError);
+    try{
+     const {error:cleanupError}=await supabase.storage.from('marketplace-images').remove(uploadedPaths);
+     if(cleanupError)console.error('MARKIO product upload cleanup failed:',cleanupError);
+    }catch(cleanupError){
+     console.error('MARKIO product upload cleanup request failed:',cleanupError);
+    }
    }
    setError(e instanceof Error?e.message:'Unable to publish listing. Please try again.');
   }finally{
